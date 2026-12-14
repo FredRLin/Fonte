@@ -1,6 +1,6 @@
 // Fonte : met l'app en cache pour qu'elle s'ouvre instantanément, même sans réseau.
 // Change VERSION à chaque mise à jour des fichiers.
-const VERSION = 'fonte-v1';
+const VERSION = 'fonte-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
