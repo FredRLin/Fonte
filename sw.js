@@ -1,10 +1,11 @@
 // Fonte : met l'app en cache pour qu'elle s'ouvre instantanément, même sans réseau.
 // Change VERSION à chaque mise à jour des fichiers.
-const VERSION = 'fonte-v2';
+const VERSION = 'fonte-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: 'reload' contourne le cache HTTP du navigateur : la nouvelle version installe bien les fichiers qui viennent d'être publiés.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
